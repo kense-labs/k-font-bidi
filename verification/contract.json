@@ -1,0 +1,8 @@
+{
+  "scope": "Unicode 双向文本（BiDi）视觉重排器，按嵌入层级奇偶性对 RTL 文本段执行视觉翻转并保持 LTR 段顺序。",
+  "domain": "嵌入层级与运行段方向组合共 36 组双向重排验证。",
+  "mutant": [
+    "    if core::is_rtl_level(level) {",
+    "    if false {"
+  ]
+}

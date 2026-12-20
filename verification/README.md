@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `554eb2867f10996e9cbc65d8870daed998e3210a`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `1d429920704ea29b3982a0fa662107fe2eb8b7a0`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为Unicode 双向文本（BiDi）视觉重排器，按嵌入层级奇偶性对 RTL 文本段执行视觉翻转并保持 LTR 段顺序。
 - [独立判据及枚举](model.k) 生成 24 个观察值，期望为真的有 16 个，为假的有 8 个。
 - 输入边界为嵌入层级与运行段方向组合共 36 组双向重排验证。
-- 契约文件 SHA-256 为 `86c52c81d62b2c0075a846576e8c84d8b8875422d770e3ab0721716416b19351`。
+- 契约文件 SHA-256 为 `e0fb2ebaf9b4368c370421e971f2a8f9362ee2634407682d2fc67b15d89c4bbc`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    if core::is_rtl_level(level) {` 改为 `    if false {` 后，第 8 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `    if font_bidi_core::is_rtl_level(level) {` 改为 `    if false {` 后，第 8 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 

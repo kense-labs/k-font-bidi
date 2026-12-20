@@ -1,6 +1,6 @@
 # k-font-bidi
 
-K1286 · 双向文本排序 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1286 · 双向文本排序 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 Unicode 双向文本（BiDi）视觉重排器，按嵌入层级奇偶性对 RTL 文本段执行视觉翻转并保持 LTR 段顺序。
 
@@ -11,7 +11,7 @@ Unicode 双向文本（BiDi）视觉重排器，按嵌入层级奇偶性对 RTL 
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import font_bidi;`：
 
 ```sh
-k add kense-labs/k-font-bidi --version "^0.1.0"
+k add kense-labs/k-font-bidi --version "^0.1.1"
 k lock
 k audit
 ```

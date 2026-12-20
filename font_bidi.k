@@ -1,7 +1,7 @@
 namespace font_bidi;
 
 import std;
-import .internal.core;
+import .internal.font_bidi_core;
 
 struct BidiResult {
     ok:       bool     = false,
@@ -22,7 +22,7 @@ fn reorder_runs(logical: const u8[:], level: i64) -> BidiResult {
         return BidiResult { ok: false, rc: 1, .. };
     }
     var buf: u8[>..] = [];
-    if core::is_rtl_level(level) {
+    if font_bidi_core::is_rtl_level(level) {
         var i = logical.len - 1;
         while i >= 0 {
             buf.push(logical[i]);

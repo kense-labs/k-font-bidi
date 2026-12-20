@@ -11,5 +11,8 @@ fn main() {
 
     let ltr = font_bidi::reorder_runs("ABC", 2);
     assert(ltr.ok && !ltr.reversed && ltr.visual[..] == "ABC");
+    assert(font_bidi::bidi_diagnostic(0) == "ok");
+    assert(font_bidi::bidi_diagnostic(1) == "invalid_bidi_level_or_length");
+    assert(font_bidi::bidi_diagnostic(99) == "unknown_error");
     print("E2E OK");
 }

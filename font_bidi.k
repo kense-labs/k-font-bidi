@@ -11,13 +11,13 @@ struct BidiResult {
     visual:   u8[..63] = "",
 }
 
-fn bidi_diagnostic(rc: i64) -> const u8[:] {
+inline fn bidi_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_bidi_level_or_length"; }
     return "unknown_error";
 }
 
-fn reorder_runs(logical: const u8[:], level: i64) -> BidiResult {
+inline fn reorder_runs(logical: const u8[:], level: i64) -> BidiResult {
     if level < 0 || level > 125 || logical.len > 63 {
         return BidiResult { ok: false, rc: 1, .. };
     }
